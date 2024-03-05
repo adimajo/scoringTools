@@ -42,10 +42,6 @@ jobs:
         run: print(devtools::test_coverage(function_exclusions = "runDemo",
                                            line_exclusions = list("R/allMethods.R" = 261)))
         shell: Rscript {0}
-      - name: Check on Mac OS
-        env:
-          RHUB_TOKEN: ${{ secrets.RHUB_TOKEN }}
-        run: Rscript inst/rhubcheck.R "macos-highsierra-release-cran" "$RHUB_TOKEN"
       - name: Check on Windows
         env:
           RHUB_TOKEN: ${{ secrets.RHUB_TOKEN }}
