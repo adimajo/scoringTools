@@ -29,6 +29,7 @@ Suggests:
     plotly,
     pROC,
     shiny,
+    DT,
     testthat,
     covr
 URL: https://adimajo.github.io/scoringTools/
