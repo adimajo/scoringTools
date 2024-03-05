@@ -32,6 +32,10 @@ methods::setMethod(
 )
 
 
+#' Print for the discretization class.
+#' @rdname print
+#' @method print discretization
+#' @param object S4 discretization object.
 print.discretization <- function(object) {
   print(object@best.disc[[1]])
 }
@@ -47,6 +51,7 @@ methods::setGeneric("summary")
 
 #' Summary for the discretization class.
 #' @rdname summary
+#' @method summary discretization
 #' @param object S4 discretization object.
 summary.discretization <- function(object) {
   summary(object@best.disc[[1]])
@@ -71,6 +76,7 @@ methods::setGeneric("predict")
 
 #' Prediction on a raw test set of the best logistic regression model on discretized data.
 #' @rdname predict
+#' @method predict discretization
 #' @param object The S4 discretization object.
 #' @param newdata The test dataframe to discretize and for which we wish to have predictions.
 predict.discretization <- function(object, newdata) {
@@ -147,6 +153,7 @@ is_pROC_installed <- function() {
 #' Different kinds of plots using either plotly (if available) or the standard plot (graphics package).
 #'
 #' @rdname plot
+#' @method plot discretization
 #' @param x S4 discretization object.
 #' @param type Type of plot. For now only "ROC" is supported.
 #' @importFrom magrittr "%>%"
@@ -263,6 +270,7 @@ plot.discretization <- function(x, type) {
 #' Different kinds of plots using either plotly (if available) or the standard plot (graphics package).
 #'
 #' @rdname plot
+#' @method plot discretization
 methods::setMethod("plot", "discretization", plot.discretization)
 
 #' Generic method "discretize" for discretization objects.

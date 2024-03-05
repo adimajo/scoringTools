@@ -8,7 +8,7 @@
 \usage{
 summary(object, ...)
 
-summary.discretization(object)
+\method{summary}{discretization}(object)
 
 \S4method{summary}{discretization}(object)
 }

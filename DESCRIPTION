@@ -1,8 +1,8 @@
 Package: scoringTools
 Type: Package
 Title: Credit Scoring Tools
-Version: 0.1.2
-Date: 2020-12-16
+Version: 0.1.3
+Date: 2024-03-05
 Authors@R: c(person("Adrien", "Ehrhardt", email = "adrien.ehrhardt@centraliens-lille.org",
                   role = c("aut", "cre")))
 Maintainer: Adrien Ehrhardt <adrien.ehrhardt@centraliens-lille.org>
@@ -10,7 +10,7 @@ Description: Grouping essential tools for credit scoring. These statistical tool
 License: GPL (>= 2)
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.1.1
+RoxygenNote: 7.3.1
 Imports:
     discretization,
     sqldf,

@@ -8,7 +8,7 @@
 \usage{
 plot(x, y, ...)
 
-plot.discretization(x, type)
+\method{plot}{discretization}(x, type)
 
 \S4method{plot}{discretization}(x, type)
 }

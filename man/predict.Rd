@@ -10,7 +10,7 @@
 \usage{
 predict(object, ...)
 
-predict.discretization(object, newdata)
+\method{predict}{discretization}(object, newdata)
 
 predict.reject_infered(object, newdata, ...)
 
