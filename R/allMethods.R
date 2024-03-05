@@ -159,7 +159,6 @@ is_pROC_installed <- function() {
 #' @importFrom magrittr "%>%"
 plot.discretization <- function(x, type) {
   if (is_plotly_installed()) {
-
     # The produced graph depends on the 'type' variable
     if (type == "ROC") {
       if (is_pROC_installed()) {

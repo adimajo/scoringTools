@@ -7,11 +7,12 @@ fit_disc <- function(disc, data_train, type = "glm") {
         data = Filter(
           function(x) (length(unique(x)) > 1),
           cbind(
-            data.frame(sapply(
-              disc$Disc.data,
-              as.factor
-            ),
-            stringsAsFactors = TRUE
+            data.frame(
+              sapply(
+                disc$Disc.data,
+                as.factor
+              ),
+              stringsAsFactors = TRUE
             ),
             data_train[, sapply(
               data_train,
@@ -32,11 +33,12 @@ fit_disc <- function(disc, data_train, type = "glm") {
         data = Filter(
           function(x) (length(unique(x)) > 1),
           cbind(
-            data.frame(sapply(
-              disc$Disc.data,
-              as.factor
-            ),
-            stringsAsFactors = TRUE
+            data.frame(
+              sapply(
+                disc$Disc.data,
+                as.factor
+              ),
+              stringsAsFactors = TRUE
             ),
             data_train[, sapply(
               data_train,
