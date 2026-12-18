@@ -32,8 +32,9 @@ test_that("chiM method works with speedglm and glm on matrices", {
           expect_s3_class(chiM_modele@best.disc[[1]], "speedglm")
         }
 
-        with_mock(
-          "scoringTools:::is_speedglm_installed" = function() FALSE,
+        with_mocked_bindings(
+          is_speedglm_installed = function() FALSE,
+          .package = "scoringTools",
           {
             expect_warning(chiM_modele <- chiM_iter(x, y, test = test, validation = validation, criterion = criterion, param = list(alpha = 0.01)))
             expect_s4_class(chiM_modele, "discretization")
@@ -88,8 +89,9 @@ test_that("chiM method works with speedglm and glm on dataframes with additional
           expect_s3_class(chiM_modele@best.disc[[1]], "speedglm")
         }
 
-        with_mock(
-          "scoringTools:::is_speedglm_installed" = function() FALSE,
+        with_mocked_bindings(
+          is_speedglm_installed = function() FALSE,
+          .package = "scoringTools",
           {
             expect_warning(chiM_modele <- chiM_iter(x, y, test = test, validation = validation, criterion = criterion, param = list(alpha = 0.01)))
             expect_s4_class(chiM_modele, "discretization")

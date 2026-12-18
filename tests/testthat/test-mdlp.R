@@ -31,8 +31,9 @@ test_that("mdlp method works with speedglm and glm on matrices", {
         if (is_speedglm_installed() & is_speedglm_predict_installed()) {
           expect_s3_class(mdlp_modele@best.disc[[1]], "speedglm")
         }
-        with_mock(
-          "scoringTools:::is_speedglm_installed" = function() FALSE,
+        with_mocked_bindings(
+          is_speedglm_installed = function() FALSE,
+          .package = "scoringTools",
           {
             expect_warning(mdlp_modele <- mdlp_iter(x, y, test = test, validation = validation, criterion = criterion))
             expect_s4_class(mdlp_modele, "discretization")
@@ -87,8 +88,9 @@ test_that("mdlp method works with speedglm and glm on dataframes with additional
           expect_s3_class(mdlp_modele@best.disc[[1]], "speedglm")
         }
 
-        with_mock(
-          "scoringTools:::is_speedglm_installed" = function() FALSE,
+        with_mocked_bindings(
+          is_speedglm_installed = function() FALSE,
+          .package = "scoringTools",
           {
             expect_warning(mdlp_modele <- mdlp_iter(x, y, test = test, validation = validation, criterion = criterion))
             expect_s4_class(mdlp_modele, "discretization")

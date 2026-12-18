@@ -32,8 +32,9 @@ test_that("modChi2 method works with speedglm on matrices", {
           expect_s3_class(modchi2_modele@best.disc[[1]], "speedglm")
         }
 
-        with_mock(
-          "scoringTools:::is_speedglm_installed" = function() FALSE,
+        with_mocked_bindings(
+          is_speedglm_installed = function() FALSE,
+          .package = "scoringTools",
           {
             expect_warning(modchi2_modele <- modChi2_iter(x, y, test = test, validation = validation, criterion = criterion))
             expect_s4_class(modchi2_modele, "discretization")
@@ -88,8 +89,9 @@ test_that("modChi2 method works with speedglm and glm on dataframes with additio
           expect_s3_class(modChi2_modele@best.disc[[1]], "speedglm")
         }
 
-        with_mock(
-          "scoringTools:::is_speedglm_installed" = function() FALSE,
+        with_mocked_bindings(
+          is_speedglm_installed = function() FALSE,
+          .package = "scoringTools",
           {
             expect_warning(modChi2_modele <- modChi2_iter(x, y, test = test, validation = validation, criterion = criterion))
             expect_s4_class(modChi2_modele, "discretization")
