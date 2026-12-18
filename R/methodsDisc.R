@@ -1,58 +1,48 @@
 fit_disc <- function(disc, data_train, type = "glm") {
-  if (type == "glm") {
-    return(
-      stats::glm(
-        formula = stats::formula("labels ~ ."),
-        family = stats::binomial(link = "logit"),
-        data = Filter(
-          function(x) (length(unique(x)) > 1),
-          cbind(
-            data.frame(
-              sapply(
-                disc$Disc.data,
-                as.factor
-              ),
-              stringsAsFactors = TRUE
-            ),
-            data_train[, sapply(
-              data_train,
-              is.factor
-            ),
-            drop = FALSE
-            ]
-          )
+  df <- Filter(
+    function(x) (length(unique(x)) > 1),
+    cbind(
+      data.frame(
+        sapply(
+          disc$Disc.data,
+          as.factor
         ),
-        weights = NULL
-      )
+        stringsAsFactors = TRUE
+      ),
+      data_train[, sapply(
+        data_train,
+        is.factor
+      ),
+      drop = FALSE
+      ]
     )
-  } else {
-    return(
-      speedglm::speedglm(
-        formula = stats::formula("labels ~ ."),
-        family = stats::binomial(link = "logit"),
-        data = Filter(
-          function(x) (length(unique(x)) > 1),
-          cbind(
-            data.frame(
-              sapply(
-                disc$Disc.data,
-                as.factor
-              ),
-              stringsAsFactors = TRUE
-            ),
-            data_train[, sapply(
-              data_train,
-              is.factor
-            ),
-            drop = FALSE
-            ]
-          )
-        ),
-        fitted = TRUE,
-        weights = NULL
-      )
+  )
+  fit_glm <- function() {
+    stats::glm(
+      formula = stats::formula("labels ~ ."),
+      family = stats::binomial(link = "logit"),
+      data = df,
+      weights = NULL
     )
   }
+  if (type == "glm") {
+    return(fit_glm())
+  }
+  # speedglm can fail on (nearly) collinear design matrices (singular X'X),
+  # in which case we fall back on glm which handles rank deficiency.
+  tryCatch(
+    speedglm::speedglm(
+      formula = stats::formula("labels ~ ."),
+      family = stats::binomial(link = "logit"),
+      data = df,
+      fitted = TRUE,
+      weights = NULL
+    ),
+    error = function(e) {
+      warning("speedglm failed (", conditionMessage(e), "), using glm instead.", call. = FALSE)
+      fit_glm()
+    }
+  )
 }
 
 

@@ -68,8 +68,9 @@ test_that("topdown method works with speedglm and glm on dataframes with additio
           expect_s3_class(topdown_modele@best.disc[[1]], "speedglm")
         }
 
-        with_mock(
-          "scoringTools:::is_speedglm_installed" = function() FALSE,
+        with_mocked_bindings(
+          is_speedglm_installed = function() FALSE,
+          .package = "scoringTools",
           {
             expect_warning(topdown_modele <- topdown_iter(x, y, test = test, validation = validation, criterion = criterion))
             expect_s4_class(topdown_modele, "discretization")
@@ -108,8 +109,9 @@ test_that("topdown method works with glm", {
   for (test in c(TRUE, FALSE)) {
     for (validation in c(TRUE, FALSE)) {
       for (criterion in c("gini", "aic")) {
-        with_mock(
-          "scoringTools:::is_speedglm_installed" = function() FALSE,
+        with_mocked_bindings(
+          is_speedglm_installed = function() FALSE,
+          .package = "scoringTools",
           expect_warning(topdown_modele <- topdown_iter(x, y, test = test, validation = validation, criterion = criterion))
         )
         expect_s4_class(topdown_modele, "discretization")

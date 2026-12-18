@@ -32,8 +32,9 @@ test_that("chi2 method works with speedglm and glm on matrices", {
           expect_s3_class(chi2_modele@best.disc[[1]], "speedglm")
         }
 
-        with_mock(
-          "scoringTools:::is_speedglm_installed" = function() FALSE,
+        with_mocked_bindings(
+          is_speedglm_installed = function() FALSE,
+          .package = "scoringTools",
           {
             expect_warning(chi2_modele <- chi2_iter(x, y, test = test, validation = validation, criterion = criterion))
             expect_s4_class(chi2_modele, "discretization")
@@ -88,8 +89,9 @@ test_that("chi2 method works with speedglm and glm on dataframes with additional
           expect_s3_class(chi2_modele@best.disc[[1]], "speedglm")
         }
 
-        with_mock(
-          "scoringTools:::is_speedglm_installed" = function() FALSE,
+        with_mocked_bindings(
+          is_speedglm_installed = function() FALSE,
+          .package = "scoringTools",
           {
             expect_warning(chi2_modele <- chi2_iter(x, y, test = test, validation = validation, criterion = criterion))
             expect_s4_class(chi2_modele, "discretization")

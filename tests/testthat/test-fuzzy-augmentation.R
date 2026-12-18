@@ -12,8 +12,9 @@ test_that("fuzzy-augmentation method works with speedglm and glm", {
   expect_s3_class(modele_rejected@financed_model, "glmORlogicalORspeedglm")
   expect_true(is.na(modele_rejected@acceptance_model))
   expect_s3_class(modele_rejected@infered_model, "glmORlogicalORspeedglm")
-  with_mock(
-    "scoringTools:::is_speedglm_installed" = function() FALSE,
+  with_mocked_bindings(
+    is_speedglm_installed = function() FALSE,
+    .package = "scoringTools",
     {
       expect_warning(modele_rejected <- fuzzy_augmentation(xf, xnf, yf))
       expect_s4_class(modele_rejected, "reject_infered")

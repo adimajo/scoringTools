@@ -35,9 +35,11 @@ methods::setMethod(
 #' Print for the discretization class.
 #' @rdname print
 #' @method print discretization
-#' @param object S4 discretization object.
-print.discretization <- function(object) {
-  print(object@best.disc[[1]])
+#' @export
+#' @param x S4 discretization object.
+#' @param ... Other print options.
+print.discretization <- function(x, ...) {
+  print(x@best.disc[[1]], ...)
 }
 
 #' Summary
@@ -96,6 +98,7 @@ predict.discretization <- function(object, newdata) {
 
 #' Prediction on a raw test set of the logistic regression model after reject inference.
 #' @rdname predict
+#' @method predict reject_infered
 #' @param object The S4 reject_infered object.
 #' @param newdata The test dataframe to discretize and for which we wish to have predictions.
 #' @param ... Additional parameters to pass on to base predict.
@@ -282,7 +285,7 @@ methods::setMethod("plot", "discretization", plot.discretization)
 #' @param object the S4 discretization object
 #' @param data new data to discretize
 #' @description This defines the generic method "discretize" which will discretize a new input dataset given a discretization scheme of S4 class discretization.
-methods::setGeneric("discretize", function(object, data) attributes(object))
+methods::setGeneric("discretize", function(object, data) attributes(object)) # nocov
 
 # #' Method for discretizing a new input dataset given a discretization scheme of class "discretization".
 # #'

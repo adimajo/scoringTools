@@ -12,7 +12,7 @@ predict(object, ...)
 
 \method{predict}{discretization}(object, newdata)
 
-predict.reject_infered(object, newdata, ...)
+\method{predict}{reject_infered}(object, newdata, ...)
 
 \S4method{predict}{discretization}(object, newdata)
 

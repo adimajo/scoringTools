@@ -22,7 +22,7 @@ check_consistency <- function(xf, xnf, yf) {
       stop(simpleError(paste0(deparse(substitute(obj)), " must be a matrix or a data.frame object.")))
     }
   }
-  if (((class(yf) != "integer") & (class(yf) != "numeric")) | any(levels(factor(yf)) != c("0", "1"))) {
+  if ((!methods::is(yf, "integer") & !methods::is(yf, "numeric")) | any(levels(factor(yf)) != c("0", "1"))) {
     stop(simpleError("yf must be a 0/1 integer vector."))
   }
   if (ncol(xf) != ncol(xnf)) {

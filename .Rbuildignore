@@ -1,7 +1,5 @@
-^renv$
-^renv\.lock$
 ^codecov\.yml$
-^\.travis\.yml$
+^cran-comments\.md$
 ^docs$
 ^_pkgdown\.yml$
 ^.*\.Rproj$
@@ -10,6 +8,5 @@
 README.md
 ^inst/document.R
 ^inst/lint.R
-^inst/rhubcheck.R
 ^doc$
 ^Meta$

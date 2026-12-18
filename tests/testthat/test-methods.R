@@ -112,18 +112,21 @@ test_that("plot method for discretization works", {
   expect_error(plotly_plot <- plot(x = chi2_modele, type = "discretization"))
   expect_error(plotly_plot <- plot(x = chi2_modele, type = "glm"))
 
-  with_mock(
-    "scoringTools:::is_pROC_installed" = function() FALSE,
+  with_mocked_bindings(
+    is_pROC_installed = function() FALSE,
+    .package = "scoringTools",
     {
       expect_error(plotly_plot <- plot(x = chi2_modele, type = "ROC"))
     }
   )
 
-  with_mock(
-    "scoringTools:::is_plotly_installed" = function() FALSE,
+  with_mocked_bindings(
+    is_plotly_installed = function() FALSE,
+    .package = "scoringTools",
     {
-      with_mock(
-        "scoringTools:::is_pROC_installed" = function() FALSE,
+      with_mocked_bindings(
+        is_pROC_installed = function() FALSE,
+        .package = "scoringTools",
         {
           expect_error(base_plot <- plot(x = chi2_modele, type = "ROC"))
         }
@@ -133,8 +136,9 @@ test_that("plot method for discretization works", {
       expect_warning(base_plot <- plot(x = chi2_modele, type = "ROC"))
       expect_error(base_plot <- plot(x = chi2_modele, type = "discretization"))
       expect_error(base_plot <- plot(x = chi2_modele, type = "lift"))
-      with_mock(
-        "scoringTools:::is_speedglm_installed" = function() FALSE,
+      with_mocked_bindings(
+        is_speedglm_installed = function() FALSE,
+        .package = "scoringTools",
         {
           chi2_modele <- chi2_iter(x, y)
           base_plot <- plot(x = chi2_modele, type = "glm")

@@ -1,16 +1,15 @@
 Package: scoringTools
 Type: Package
 Title: Credit Scoring Tools
-Version: 0.1.3
-Date: 2024-03-05
+Version: 0.1.4
+Date: 2026-12-18
 Authors@R: c(person("Adrien", "Ehrhardt", email = "adrien.ehrhardt@centraliens-lille.org",
                   role = c("aut", "cre")))
 Maintainer: Adrien Ehrhardt <adrien.ehrhardt@centraliens-lille.org>
-Description: Grouping essential tools for credit scoring. These statistical tools may be useful for other use-cases as well but were primarily designed for it. First, there are Reject Inference methods (Ehrhardt et al. (2017) <arXiv:1903.10855>). Second, we build upon the already CRAN-available package 'discretization' to automate discretization of continuous features.
+Description: Grouping essential tools for credit scoring. These statistical tools may be useful for other use-cases as well but were primarily designed for it. First, there are Reject Inference methods (Ehrhardt et al. (2017) <doi:10.48550/arXiv.1903.10855>). Second, we build upon the already CRAN-available package 'discretization' to automate discretization of continuous features.
 License: GPL (>= 2)
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.3.1
 Imports:
     discretization,
     sqldf,
@@ -60,3 +59,4 @@ Collate:
     'scoringTools.R'
     'topdown.R'
     'twins.R'
+Config/roxygen2/version: 8.1.2
