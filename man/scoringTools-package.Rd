@@ -19,4 +19,9 @@ Useful links:
 \author{
 \strong{Maintainer}: Adrien Ehrhardt \email{adrien.ehrhardt@centraliens-lille.org}
 
+Authors:
+\itemize{
+  \item Adrien Ehrhardt \email{adrien.ehrhardt@centraliens-lille.org}
+}
+
 }
