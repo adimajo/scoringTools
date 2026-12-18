@@ -1,7 +1,6 @@
 ![CRAN package](https://www.r-pkg.org/badges/version-ago/scoringTools)
 ![CRAN downloads](https://cranlogs.r-pkg.org/badges/scoringTools)
-![R package](https://github.com/adimajo/scoringTools/workflows/R%20package/badge.svg)
-[![Travis build status](https://travis-ci.org/adimajo/scoringTools.svg?branch=master)](https://travis-ci.org/adimajo/scoringTools)
+[![R-CMD-check](https://github.com/adimajo/scoringTools/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/adimajo/scoringTools/actions/workflows/R-CMD-check.yaml)
 [![Coverage status](https://codecov.io/gh/adimajo/scoringTools/branch/master/graph/badge.svg)](https://codecov.io/github/adimajo/scoringTools?branch=master)
 
 # Credit Scoring Tools
@@ -24,7 +23,7 @@ The package's website (obtained from `pkgdown`) is available respectively at:
 Two other packages were made public during this PhD, which tackle more specifically:
 
 * Quantization (discretization and grouping of levels) and interaction screening: package [glmdisc](https://cran.r-project.org/package=glmdisc) (see [adimajo.github.io/glmdisc](https://adimajo.github.io/glmdisc))
-* Logistic regression trees: package [glmdisc](https://cran.r-project.org/package=glmdtree) (see [adimajo.github.io/glmtree](https://adimajo.github.io/glmtree))
+* Logistic regression trees: package [glmtree](https://cran.r-project.org/package=glmtree) (see [adimajo.github.io/glmtree](https://adimajo.github.io/glmtree))
 
 ## TODO: 
 
